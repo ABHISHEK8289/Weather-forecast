@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <div style="background-image: url(./image/thunderstorm-countryside.jpg); background-size: cover; background-attachment: fixed; background-repeat: no-repeat; height: 100vh;">
+<h1 class="text-center text-white p-5">WEATHER FORECASTING</h1>
+<!-- card -->
+<div class="align-items-center justify-content-center d-flex">
+    <div class="border border-2 rounded w-50 p-2">
+        <div class="input-group mb-3">
+  <input id="userinput" type="text" class="form-control" placeholder="Enter Your City" aria-label="Recipient’s username" aria-describedby="button-addon2">
+  <button onclick="City()" class="btn btn-outline-light" type="button" id="button-addon2"><i class="fa-brands fa-searchengin" style="color: #63E6BE;"></i></button>
+        </div>
+<!-- content -->
+   
+    <div id="output"></div>
+    </div>
+</div>
+    </div>
+</body>
+<script>
+    const City = async() =>{
+    const userinput = document.getElementById("userinput");
+    const output = document.getElementById("output");
+    const cityName = userinput.value
+    if(cityName){
+    const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=8ac5c4d57ba6a4b3dfcf622700447b1e&units=metric`)
+    console.log(response);
+    if(response.status==200){
+     const result = await response.json()
+     
+     console.log(result);
+     
+        output.innerHTML = `
+             
+            <ul class="list-group list-group-flush text-center">
+        <li class="list-group-item">Cityname : ${result.name}</li>
+        <li class="list-group-item">Weather : ${result.main.temp}</li>
+        <li class="list-group-item">Country : ${result.sys.country}</li>
+      </ul>
+    
+        `
+        
+    }else{
+        userinput.value = ""
+        output.innerHTML = ""
+        alert("invalid city name !!!! try with another city namee...")
+    }
+    
+    }else{
+        alert("please fill the form!!")
+    }
+
+    }
+    
+</script>
+</html>
